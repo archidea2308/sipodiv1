@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Guru — Portofolio SMK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50 min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-8">
+    <div class="text-center mb-6">
+      <div class="mx-auto bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+        <i class="fa fa-user-plus text-2xl text-blue-600"></i>
+      </div>
+      <h1 class="text-2xl font-bold text-gray-800">Daftar Akun Guru</h1>
+      <p class="text-gray-500">Profil akan diverifikasi oleh admin sekolah Anda.</p>
+    </div>
+
+    <form id="registerForm" class="space-y-4">
+      <div>
+        <label class="block text-gray-700 mb-1 text-sm font-medium">NIP <span class="text-red-500">*</span></label>
+        <input 
+          type="text" 
+          id="nip" 
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          placeholder="198501012010011001"
+          required
+        />
+      </div>
+      
+      <div>
+        <label class="block text-gray-700 mb-1 text-sm font-medium">Nama Lengkap <span class="text-red-500">*</span></label>
+        <input 
+          type="text" 
+          id="nama" 
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          placeholder="Budi Santoso"
+          required
+        />
+      </div>
+      
+      <div>
+        <label class="block text-gray-700 mb-1 text-sm font-medium">Email Sekolah <span class="text-red-500">*</span></label>
+        <input 
+          type="email" 
+          id="email" 
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          placeholder="nama@smkn1.sch.id"
+          required
+        />
+        <p class="text-xs text-gray-500 mt-1">Contoh: <code>budi@smkn1.sch.id</code></p>
+      </div>
+      
+      <div>
+        <label class="block text-gray-700 mb-1 text-sm font-medium">Mata Pelajaran <span class="text-red-500">*</span></label>
+        <select id="mapel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+          <option value="">— Pilih Mata Pelajaran —</option>
+          <option value="RPL">Rekayasa Perangkat Lunak</option>
+          <option value="TKJ">Teknik Komputer & Jaringan</option>
+          <option value="MM">Multimedia</option>
+          <option value="OTKP">Otomatisasi Tata Kelola Perkantoran</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-gray-700 mb-1 text-sm font-medium">Sekolah</label>
+        <select id="sekolah" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" required>
+          <option value="">— Pilih Sekolah —</option>
+          <option value="SMKN 1 Kota X">SMKN 1 Kota X</option>
+          <option value="SMKN 2 Kota X">SMKN 2 Kota X</option>
+          <option value="SMKN 3 Kota X">SMKN 3 Kota X</option>
+        </select>
+      </div>
+
+      <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition">
+        <i class="fa fa-paper-plane mr-2"></i> Kirim ke Admin untuk Verifikasi
+      </button>
+
+      <div class="text-center mt-3">
+        <a href="login.html" class="text-blue-600 hover:underline text-sm">
+          <i class="fa fa-arrow-left mr-1"></i> Sudah punya akun? Login
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script>
+    document.getElementById('email').addEventListener('input', function() {
+      const email = this.value.toLowerCase();
+      const select = document.getElementById('sekolah');
+      if (email.includes('@smkn1')) select.value = 'SMKN 1 Kota X';
+      else if (email.includes('@smkn2')) select.value = 'SMKN 2 Kota X';
+      else if (email.includes('@smkn3')) select.value = 'SMKN 3 Kota X';
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nip = document.getElementById('nip').value.trim();
+      const nama = document.getElementById('nama').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const mapel = document.getElementById('mapel').value;
+      const sekolah = document.getElementById('sekolah').value;
+
+      if (!/^\d{18}$/.test(nip)) {
+        alert('❌ NIP harus 18 digit angka tanpa spasi!');
+        return;
+      }
+      if (!email.endsWith('.sch.id') || !email.includes('@smkn')) {
+        alert('❌ Gunakan email resmi: nama@smknX.sch.id');
+        return;
+      }
+      if (!mapel || !sekolah) {
+        alert('⚠️ Mata pelajaran & sekolah wajib diisi.');
+        return;
+      }
+      if (GURU_DATA.some(g => g.email === email)) {
+        alert(`📧 Email ${email} sudah terdaftar.\nSilakan login.`);
+        return;
+      }
+
+      const guruBaru = {
+        id: 'g-' + Date.now(),
+        nip,
+        nama,
+        email,
+        sekolah,
+        mapel,
+        statusProfil: 'Menunggu',
+        sertifikat: []
+      };
+
+      GURU_DATA.push(guruBaru);
+      saveGuruData();
+      alert(`✅ Pendaftaran berhasil!\nProfil Anda akan diverifikasi oleh admin ${sekolah}.\nSilakan login setelah diverifikasi.`);
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

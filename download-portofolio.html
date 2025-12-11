@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio — Unduh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Opsional: PDF -->
+  <!-- <script src="./lib/jspdf.umd.js"></script> -->
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-white shadow">
+    <div class="container mx-auto px-4 py-3 flex justify-between">
+      <a href="dashboard-guru.html" class="text-blue-600 flex items-center">
+        <i class="fa fa-arrow-left mr-2"></i> Kembali
+      </a>
+      <a href="index.html" class="font-bold text-blue-800">PORTOFOLIO SMK</a>
+    </div>
+  </nav>
+
+  <div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="bg-white rounded-xl shadow overflow-hidden">
+      <div class="bg-gradient-to-r from-blue-700 to-indigo-900 text-white p-10 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">PORTOFOLIO KOMPETENSI</h1>
+        <p class="text-xl opacity-90">Guru SMK Kota X</p>
+        <div class="mt-6 w-24 h-1px bg-white mx-auto"></div>
+        <div class="mt-4">
+          <p class="text-lg" id="namaGuru">Budi Santoso, S.Kom., M.Kom.</p>
+          <p class="text-blue-200" id="sekolahGuru">SMKN 1 Kota X</p>
+          <p class="text-blue-200" id="mapelGuru">Rekayasa Perangkat Lunak</p>
+        </div>
+      </div>
+
+      <div class="p-8">
+        <div class="mb-8">
+          <h2 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4 flex items-center">
+            <i class="fa fa-user mr-2 text-blue-600"></i> Data Diri
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-600">
+            <div><span class="font-medium">NIP:</span> <span id="nipGuru">198501012010011001</span></div>
+            <div><span class="font-medium">Email:</span> <span id="emailGuru">budi@smkn1.sch.id</span></div>
+            <div><span class="font-medium">No. HP:</span> <span id="noHpGuru">0812-3456-7890</span></div>
+            <div><span class="font-medium">Alamat:</span> <span id="alamatGuru">Jl. Merdeka No. 10, Kota X</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4 flex items-center">
+            <i class="fa fa-certificate mr-2 text-amber-600"></i> Sertifikat Terverifikasi
+          </h2>
+          <div id="listSertifikat" class="space-y-4"></div>
+          <p id="noSertifikat" class="text-gray-500 italic mt-4 hidden">Belum ada sertifikat terverifikasi.</p>
+        </div>
+
+        <div class="border-t pt-6 mt-8 flex justify-center space-x-4">
+          <!-- <button id="btnPDF" onclick="generatePDF()" class="bg-red-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-red-700 flex items-center">
+            <i class="fa fa-file-pdf mr-2"></i> Unduh PDF
+          </button> -->
+          <button id="btnPrint" onclick="window.print()" class="bg-gray-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-700 flex items-center">
+            <i class="fa fa-print mr-2"></i> Cetak
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/auth.js"></script>
+  <script>
+    let guru;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      guru = getGuruByEmail(user.email);
+      if (!guru) {
+        document.getElementById('namaGuru').innerText = 'Data tidak ditemukan';
+        return;
+      }
+
+      document.getElementById('namaGuru').innerText = `${guru.nama}${guru.gelar ? ', ' + guru.gelar : ''}`;
+      document.getElementById('sekolahGuru').innerText = guru.sekolah;
+      document.getElementById('mapelGuru').innerText = guru.mapel;
+      document.getElementById('nipGuru').innerText = guru.nip;
+      document.getElementById('emailGuru').innerText = guru.email;
+      document.getElementById('noHpGuru').innerText = guru.noHp || '-';
+      document.getElementById('alamatGuru').innerText = guru.alamat || '-';
+
+      const sertTerverifikasi = guru.sertifikat.filter(s => s.status === 'Terverifikasi');
+      const listEl = document.getElementById('listSertifikat');
+      const noEl = document.getElementById('noSertifikat');
+
+      if (sertTerverifikasi.length > 0) {
+        listEl.innerHTML = sertTerverifikasi.map(s => `
+          <div class="border-l-4 border-green-500 pl-4 py-2 bg-green-50">
+            <h3 class="font-medium text-gray-800">${s.nama}</h3>
+            <p class="text-sm text-gray-600">${s.tahun} • ${s.file}</p>
+          </div>
+        `).join('');
+      } else {
+        listEl.innerHTML = '';
+        noEl.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

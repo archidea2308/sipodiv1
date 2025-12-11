@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Guru SMK Kota X</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: '#1e40af', secondary: '#3b82f6' } } }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+  <nav class="bg-white shadow">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="text-xl font-bold text-blue-800">PORTOFOLIO SMK</a>
+      <a href="login.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+        <i class="fa fa-sign-in-alt mr-2"></i>Login
+      </a>
+    </div>
+  </nav>
+
+  <header class="bg-gradient-to-r from-blue-700 to-indigo-900 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Portofolio Guru SMK Kota X</h1>
+      <p class="text-xl max-w-2xl mx-auto">
+        Platform terpusat untuk pencatatan kompetensi guru berbasis sertifikat — transparan, terverifikasi, dan siap ekspor.
+      </p>
+    </div>
+  </header>
+
+  <section class="py-12 bg-gray-100">
+    <div class="container mx-auto px-4">
+      <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+          <i class="fa fa-search mr-2 text-blue-600"></i> Cari Guru
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <input 
+            type="text" 
+            id="searchNama" 
+            placeholder="Nama guru..." 
+            class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            onkeypress="if(event.key==='Enter') filterGuru()"
+          />
+          <select id="filterSekolah" class="px-4 py-2 border rounded-lg">
+            <option value="">Semua Sekolah</option>
+            <option value="SMKN 1 Kota X">SMKN 1 Kota X</option>
+            <option value="SMKN 2 Kota X">SMKN 2 Kota X</option>
+            <option value="SMKN 3 Kota X">SMKN 3 Kota X</option>
+          </select>
+          <select id="filterMapel" class="px-4 py-2 border rounded-lg">
+            <option value="">Semua Mapel</option>
+            <option value="RPL">Rekayasa Perangkat Lunak</option>
+            <option value="TKJ">Teknik Komputer & Jaringan</option>
+            <option value="MM">Multimedia</option>
+            <option value="OTKP">Otomatisasi Tata Kelola Perkantoran</option>
+          </select>
+          <button onclick="filterGuru()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center justify-center">
+            <i class="fa fa-filter mr-1"></i> Filter
+          </button>
+        </div>
+      </div>
+
+      <div id="hasilPencarian" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <footer class="bg-gray-800 text-white py-6">
+    <div class="container mx-auto px-4 text-center">
+      <p>© 2025 Dinas Pendidikan Kota X — Platform Portofolio Guru SMK</p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/filter.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', filterGuru);</script>
+</body>
+</html>

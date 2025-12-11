@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Guru — Portofolio SMK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style> 
+    .file-input-wrapper { cursor: pointer; }
+    .file-input-wrapper input { display: none; }
+  </style>
+</head>
+<body class="bg-gray-100">
+  <nav class="bg-white shadow">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="text-xl font-bold text-blue-800">PORTOFOLIO SMK</a>
+      <div class="flex items-center space-x-4">
+        <span id="userName" class="text-gray-700 font-medium"></span>
+        <a href="#" onclick="logout()" class="text-red-600 hover:text-red-800">
+          <i class="fa fa-sign-out-alt mr-1"></i> Keluar
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row gap-6">
+      <div class="w-full md:w-64 bg-white rounded-xl shadow p-4">
+        <div class="text-center py-4 border-b">
+          <div class="mx-auto bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-2">
+            <i class="fa fa-user-graduate text-2xl text-blue-600"></i>
+          </div>
+          <h3 id="sidebarName" class="font-bold text-gray-800"></h3>
+          <p class="text-sm text-gray-500">Guru</p>
+        </div>
+        <nav class="mt-4 space-y-2">
+          <a href="#profil" class="flex items-center px-3 py-2 bg-blue-50 text-blue-700 rounded-lg">
+            <i class="fa fa-user mr-2"></i> Profil
+          </a>
+          <a href="#sertifikat" class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+            <i class="fa fa-certificate mr-2"></i> Sertifikat
+          </a>
+          <a href="download-portofolio.html" class="flex items-center px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+            <i class="fa fa-download mr-2"></i> Portofolio
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex-1">
+        <section id="profil" class="bg-white rounded-xl shadow p-6 mb-6">
+          <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+            <i class="fa fa-user mr-2 text-blue-600"></i> Data Diri
+          </h2>
+          <form id="profilForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label class="block text-gray-700 mb-1">NIP</label><input type="text" id="nip" class="w-full px-3 py-2 border rounded" readonly></div>
+            <div><label class="block text-gray-700 mb-1">Nama Lengkap</label><input type="text" id="nama" class="w-full px-3 py-2 border rounded" required></div>
+            <div><label class="block text-gray-700 mb-1">Email</label><input type="email" id="email" class="w-full px-3 py-2 border rounded bg-gray-100" readonly></div>
+            <div><label class="block text-gray-700 mb-1">Sekolah</label><input type="text" id="sekolah" class="w-full px-3 py-2 border rounded" readonly></div>
+            <div><label class="block text-gray-700 mb-1">Mata Pelajaran</label><input type="text" id="mapel" class="w-full px-3 py-2 border rounded" required></div>
+            <div><label class="block text-gray-700 mb-1">No. HP</label><input type="tel" id="noHp" class="w-full px-3 py-2 border rounded"></div>
+            <div class="md:col-span-2"><label class="block text-gray-700 mb-1">Alamat</label><textarea id="alamat" class="w-full px-3 py-2 border rounded"></textarea></div>
+            <div><label class="block text-gray-700 mb-1">Gelar Akademik</label><input type="text" id="gelar" class="w-full px-3 py-2 border rounded" placeholder="S.Pd., M.Kom., dst"></div>
+            <div class="md:col-span-2">
+              <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                <i class="fa fa-save mr-1"></i> Simpan Profil
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="sertifikat" class="bg-white rounded-xl shadow p-6">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold text-gray-800 flex items-center">
+              <i class="fa fa-certificate mr-2 text-amber-600"></i> Unggah Sertifikat
+            </h2>
+            <span id="countSertifikat" class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"></span>
+          </div>
+
+          <div class="file-input-wrapper bg-blue-50 border-2 border-dashed border-blue-300 rounded-lg p-6 text-center cursor-pointer hover:bg-blue-100 transition"
+               onclick="document.getElementById('fileInput').click()">
+            <i class="fa fa-cloud-upload-alt text-4xl text-blue-500 mb-2"></i>
+            <p class="font-medium text-blue-700">Klik untuk pilih file sertifikat</p>
+            <p class="text-sm text-gray-500 mt-1">PDF, JPG, PNG (max 5 MB)</p>
+            <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" multiple onchange="handleFileSelect(event)">
+          </div>
+
+          <div id="listSertifikat" class="mt-6 space-y-3"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/auth.js"></script>
+  <script>
+    let currentUser, currentGuru;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (!currentUser || currentUser.role !== 'guru') {
+        alert('Akses ditolak! Login sebagai guru.');
+        location.href = 'login.html';
+        return;
+      }
+
+      document.getElementById('userName').innerText = currentUser.name;
+      document.getElementById('sidebarName').innerText = currentUser.name;
+
+      currentGuru = getGuruByEmail(currentUser.email);
+      if (!currentGuru) {
+        alert('Data guru tidak ditemukan. Silakan daftar ulang.');
+        location.href = 'register.html';
+        return;
+      }
+
+      document.getElementById('nip').value = currentGuru.nip;
+      document.getElementById('nama').value = currentGuru.nama;
+      document.getElementById('email').value = currentGuru.email;
+      document.getElementById('sekolah').value = currentGuru.sekolah;
+      document.getElementById('mapel').value = currentGuru.mapel;
+      document.getElementById('noHp').value = currentGuru.noHp || '';
+      document.getElementById('alamat').value = currentGuru.alamat || '';
+      document.getElementById('gelar').value = currentGuru.gelar || '';
+
+      renderSertifikat();
+    });
+
+    document.getElementById('profilForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      currentGuru.nama = document.getElementById('nama').value;
+      currentGuru.mapel = document.getElementById('mapel').value;
+      currentGuru.noHp = document.getElementById('noHp').value;
+      currentGuru.alamat = document.getElementById('alamat').value;
+      currentGuru.gelar = document.getElementById('gelar').value;
+
+      const idx = GURU_DATA.findIndex(g => g.email === currentUser.email);
+      if (idx !== -1) GURU_DATA[idx] = currentGuru;
+      saveGuruData();
+      alert('✅ Profil berhasil disimpan!');
+    });
+
+    function handleFileSelect(e) {
+      const files = Array.from(e.target.files);
+      files.forEach(file => {
+        if (!['application/pdf', 'image/jpeg', 'image/png'].includes(file.type)) {
+          alert('❌ Hanya PDF, JPG, PNG yang diizinkan!');
+          return;
+        }
+
+        const sertifikatBaru = {
+          id: 's-' + Date.now() + Math.random().toString(36).substr(2, 5),
+          nama: prompt('Nama pelatihan/sertifikat?') || file.name.replace(/\.[^/.]+$/, ''),
+          tahun: prompt('Tahun pelatihan?', new Date().getFullYear()) || new Date().getFullYear(),
+          file: file.name,
+          status: 'Menunggu' // 🔑 status awal
+        };
+        currentGuru.sertifikat.push(sertifikatBaru);
+        saveGuruData();
+        renderSertifikat();
+      });
+      e.target.value = '';
+    }
+
+    function renderSertifikat() {
+      const container = document.getElementById('listSertifikat');
+      const countEl = document.getElementById('countSertifikat');
+      
+      countEl.innerText = `${currentGuru.sertifikat.length} sertifikat`;
+
+      container.innerHTML = currentGuru.sertifikat.length ? 
+        currentGuru.sertifikat.map(s => `
+          <div class="border rounded-lg p-4 flex justify-between items-center ${s.status === 'Terverifikasi' ? 'border-green-200 bg-green-50' : 'border-yellow-200 bg-yellow-50'}">
+            <div>
+              <h4 class="font-medium text-gray-800">${s.nama}</h4>
+              <p class="text-sm text-gray-600">${s.tahun} • ${s.file}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-medium ${
+              s.status === 'Terverifikasi' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+            }">${s.status}</span>
+          </div>
+        `).join('') :
+        `<p class="text-gray-500 italic">Belum ada sertifikat. Silakan unggah.</p>`;
+    }
+  </script>
+</body>
+</html>
